@@ -1,0 +1,6 @@
+{
+  "name": "ChatBD",
+  "description": "Modern stranger chat for Bangladesh students and users worldwide. Anonymous, safe, and fun chat rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public profile for chat users",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "isStudent": { "type": "boolean" },
+        "interests": { "type": "array" },
+        "isPracticeMode": { "type": "boolean" },
+        "reputationScore": { "type": "number" },
+        "isGuest": { "type": "boolean" },
+        "mood": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastSeen": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "Log of a chat between two strangers for moderation",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "participants": { "type": "array" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "isSafe": { "type": "boolean" }
+      }
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User reports for safety",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedId": { "type": "string" },
+        "reason": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ModerationLog": {
+      "title": "Moderation Log",
+      "description": "Automated logs of flagged content",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "reason": { "type": "string" },
+        "severity": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "reports": {
+      "schema": "Report",
+      "description": "Safety reports"
+    },
+    "moderation_logs": {
+      "schema": "ModerationLog",
+      "description": "Automated system logs"
+    },
+    "sessions": {
+      "schema": "ChatSession",
+      "description": "Active and archived chat sessions"
+    }
+  }
+}
